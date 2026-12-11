@@ -33,8 +33,8 @@ export const logger = winston.createLogger({
   transports: [new winston.transports.Console()],
 });
 
-// Add file transports in production
-if (isProduction) {
+// Add file transports in production (skip on read-only serverless environments like Vercel)
+if (isProduction && !process.env.VERCEL) {
   logger.add(new winston.transports.File({ filename: 'logs/error.log', level: 'error' }));
   logger.add(new winston.transports.File({ filename: 'logs/combined.log' }));
 }
