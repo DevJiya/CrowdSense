@@ -71,6 +71,9 @@ export const RoutingService = {
       }
     }
 
+    if (!previous[endNode]) {
+      return [];
+    }
     return path.concat(startNode).reverse();
   },
 };

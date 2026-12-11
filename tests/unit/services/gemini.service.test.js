@@ -1,5 +1,4 @@
 import { jest } from '@jest/globals';
-import { GeminiService } from '../../../src/services/gemini.service.js';
 
 // Mock the GoogleGenerativeAI dependency
 jest.unstable_mockModule('@google/generative-ai', () => ({
@@ -13,6 +12,8 @@ jest.unstable_mockModule('@google/generative-ai', () => ({
     })),
   })),
 }));
+
+const { GeminiService } = await import('../../../src/services/gemini.service.js');
 
 describe('GeminiService', () => {
   let mockResponse;

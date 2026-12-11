@@ -9,3 +9,4 @@ export * from './gemini.service.js';
 export * from './google.service.js';
 export * from './mapService.js';
 export * from './routing.service.js';
+export * from './unorouter.service.js';

@@ -58,4 +58,24 @@ export const CrowdAnalyticsService = {
       timestamp: new Date().toISOString(),
     };
   },
+
+  /**
+   * Produces a short human-readable tactical summary from compact telemetry.
+   * @param {{sectors?: Array<{n: string, d: number}>, mood?: string}|null} telemetry
+   * @returns {Promise<string>} Summary text.
+   */
+  async computeTacticalInsights(telemetry) {
+    const sectors = Array.isArray(telemetry?.sectors) ? telemetry.sectors : [];
+    if (sectors.length === 0) {
+      return 'NOMINAL: No telemetry available.';
+    }
+    const lines = sectors.map((s) => {
+      const level = s.d > 90 ? 'CRITICAL' : s.d > 80 ? 'HIGH' : 'NOMINAL';
+      return `${level}: ${s.n || 'Unknown Sector'} at ${s.d}% density`;
+    });
+    if (telemetry.mood) {
+      lines.push(`Crowd mood: ${telemetry.mood}`);
+    }
+    return lines.join('\n');
+  },
 };

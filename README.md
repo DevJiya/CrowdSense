@@ -7,6 +7,19 @@
 
 CrowdSense AI is a high-performance situational awareness platform that combines dynamic graph-based pathfinding with Google Gemini's tactical narration to manage large-scale crowd events with precision and safety.
 
+## 🤖 AI powered by UnoRouter
+The AI Tactical Assistant streams its narration through [UnoRouter](https://unorouter.com), an OpenAI-compatible multi-model gateway.
+
+- `src/services/unorouter.service.js` calls `POST https://api.unorouter.com/v1/chat/completions` with `stream: true`, sending the user query plus live bottleneck analysis (risk level, bottlenecks, evacuation route).
+- Tokens are relayed to the browser as Server-Sent Events, using the same format as before, so the frontend needs no changes.
+- `AiController` picks the provider: **UnoRouter** when `UNOROUTER_API_KEY` is set, otherwise Gemini or mock mode.
+- Swap models with `UNOROUTER_MODEL` (default `deepseek/deepseek-chat`) without touching code.
+
+```bash
+cp .env.example .env   # set UNOROUTER_API_KEY
+npm start
+```
+
 ## 🏗️ Architecture
 ```text
        [ Client (Browser) ]
